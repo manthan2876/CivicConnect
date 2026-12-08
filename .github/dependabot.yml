@@ -39,6 +39,8 @@ updates:
     ignore:
       - dependency-name: "pillow"
         versions: [">=13.0.0"]
+      - dependency-name: "transformers"
+        versions: [">=5.21.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
