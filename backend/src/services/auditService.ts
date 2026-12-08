@@ -27,7 +27,7 @@ export class AuditService {
             payload: entry.payload ?? {},
         }).catch((err: any) => {
             // Non-fatal: log to console but don't surface to the user
-            console.error(`[AuditService] Failed to write audit log (${entry.event_type}):`, err?.message);
+            console.error('[AuditService] Failed to write audit log (%s):', entry.event_type, err?.message);
         });
     }
 }
