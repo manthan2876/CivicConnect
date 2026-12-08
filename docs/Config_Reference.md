@@ -50,5 +50,6 @@ supabase secrets set \
   HF_TOKEN=<rotated-hugging-face-token>
 ```
 
-Never put these values in `supabase/config.toml`, source files, workflow YAML,
+For unattended/CI runs with Supabase CLI v3+, pass `--yes` to confirm hosted
+secret updates. Never put these values in `supabase/config.toml`, source files, workflow YAML,
 or committed environment files.

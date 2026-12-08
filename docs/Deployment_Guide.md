@@ -37,9 +37,13 @@ classifier Space are managed dependencies.
 
    ```bash
    supabase login
-   supabase link --project-ref <project-id>
-   supabase db push
+   supabase link <project-id>
+   supabase db push --remote
    ```
+
+   With Supabase CLI v3+, pass `--remote` to target the linked hosted project
+   (otherwise `db push` targets the local database) and pass `--yes` in
+   non-interactive/CI runs where hosted mutations require confirmation.
 
 2. Confirm the private `civic-connect-data` bucket exists after applying
    `supabase/migrations/20261028170000_storage.sql`.
