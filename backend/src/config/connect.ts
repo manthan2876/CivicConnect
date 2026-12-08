@@ -119,7 +119,13 @@ export const connectPostgres = async (): Promise<void> => {
         } catch (seedErr: any) {
             console.error('Error seeding roles and permissions:', seedErr.message);
         }
-    } catch (error) {
+    } catch (error: any) {
+        const message = String(error?.message || '');
+        if (message.includes('tenant/user') && message.includes('not found')) {
+            console.error(
+                'Supabase pooler rejected the project tenant/user. Verify PG_CONNECTION_STRING uses the active Supabase project ref and matching AWS pooler region host.'
+            );
+        }
         console.error('PostgreSQL connection error:', error);
         process.exit(1);
     }

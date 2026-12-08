@@ -1,23 +1,14 @@
-import { createClient } from '@supabase/supabase-js';
 import { v4 as uuidv4 } from 'uuid';
 import dotenv from 'dotenv';
+import { supabaseAdmin as supabaseStorage } from '../config/supabase.js';
 
 dotenv.config();
 
-const supabaseUrl = process.env.SUPABASE_URL || '';
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE || '';
-const bucketName = process.env.SUPABASE_STORAGE_BUCKET || 'civic-connect-data';
+const bucketName = (process.env.SUPABASE_STORAGE_BUCKET || 'civic-connect-data').trim();
 
-if (!supabaseUrl || !serviceRoleKey) {
+if (!process.env.SUPABASE_URL?.trim() || !process.env.SUPABASE_SERVICE_ROLE?.trim()) {
     console.error('CRITICAL: Supabase Storage requires SUPABASE_URL and SUPABASE_SERVICE_ROLE');
 }
-
-const supabaseStorage = createClient(supabaseUrl, serviceRoleKey, {
-    auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-    },
-});
 
 function objectPathFromValue(value: string): string {
     const cleanValue = value.split('?')[0] || '';

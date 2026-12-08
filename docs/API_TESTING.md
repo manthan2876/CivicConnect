@@ -824,7 +824,7 @@ POST {{BASE_URL}}/uploads/signed-url
 **Expected Response (200):**
 ```json
 {
-  "upload_url": "https://nbalbqnhheguoreyafnu.supabase.co/storage/v1/upload/...",
+  "upload_url": "https://rjofyrdcfdnwywaftfvx.supabase.co/storage/v1/upload/...",
   "upload_token": "<short-lived-token>",
   "s3_key": "raw/2026/06/26/images/<uuid>.jpg"
 }
