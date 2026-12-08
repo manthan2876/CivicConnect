@@ -17,11 +17,30 @@ classification.
 
 ## Hugging Face Space deployment
 
-The Space entrypoint is `app.py`. It exposes:
+The Space entrypoint is `app.py`, backed by inference helpers in
+`classifier.py`. FastAPI serves the lightweight health route before mounting
+the Gradio UI and endpoints at `/`:
 
+- `GET` / `HEAD` `/health` - lightweight liveness check and loaded-model flags (does not trigger Whisper/DeBERTa loads or ZeroGPU calls)
 - `/classify` - top-3 image classes
 - `/transcribe` - voice transcription (`auto`, `en`, `hi`, or `gu`)
 - `/classify_text` - top-3 text classes
+
+### Keep-alive cron check
+
+To prevent the Space from sleeping on inactivity, schedule a periodic `GET`
+or `HEAD` request to:
+
+```text
+https://maharsh8805-civicconnect-classifier.hf.space/health
+```
+
+If `Maharsh8805/CivicConnect-Classifier` is set to **Private**, pass your
+Hugging Face read token in the request header:
+
+```text
+Authorization: Bearer <HF_TOKEN>
+```
 
 The `Deploy classifier Space` workflow publishes this folder's Space files to
 `Maharsh8805/CivicConnect-Classifier` after changes reach `main`. Configure a

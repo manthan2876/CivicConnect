@@ -3,6 +3,8 @@ torchvision
 pillow>=12.3.0,<13.0.0
 numpy
 gradio
+fastapi
+uvicorn
 spaces
 transformers>=5.20.2,<5.21.0
 accelerate

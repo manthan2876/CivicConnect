@@ -49,7 +49,8 @@ workflows. The API endpoint is supplied through environment configuration.
 
 ### AI service and processing
 
-`ai_service/app.py` exposes the multimodal Hugging Face Space. The backend uses the result
+`ai_service/app.py` and `ai_service/classifier.py` expose `/health` and the
+multimodal Hugging Face Space. The backend uses the result
 as an input to verification and priority logic; AI output is not a replacement
 for civic authority decisions. `scripts/batch_processor/` handles scheduled
 processing of pending jobs using hosted model and storage integrations.

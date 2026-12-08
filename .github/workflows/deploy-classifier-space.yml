@@ -26,13 +26,13 @@ jobs:
           fetch-depth: 1
 
       - name: Validate Space files
-        run: python -m py_compile ai_service/app.py
+        run: python -m py_compile ai_service/app.py ai_service/classifier.py
 
       - name: Prepare Space repository
         run: |
           rm -rf space-deploy
           mkdir space-deploy
-          cp ai_service/app.py ai_service/README.md ai_service/requirements.txt ai_service/packages.txt space-deploy/
+          cp ai_service/app.py ai_service/classifier.py ai_service/README.md ai_service/requirements.txt ai_service/packages.txt space-deploy/
           cp AI-Related-Files/CivicConnect_Production_Model.pth space-deploy/
 
       - name: Deploy to Hugging Face

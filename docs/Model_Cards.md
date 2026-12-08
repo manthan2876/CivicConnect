@@ -11,6 +11,7 @@ priority.
 
 ### Inputs and outputs
 
+- `GET` / `HEAD` `/health`: lightweight Space liveness check returning loaded-model status without waking lazy GPU pipelines.
 - `/classify`: an image accepted by the AI service upload validation.
 - `/transcribe`: an audio complaint and an optional language hint.
 - `/classify_text`: a complaint description or transcript.

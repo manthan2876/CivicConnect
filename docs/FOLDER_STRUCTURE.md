@@ -40,9 +40,10 @@ inside the dashboard so it can be built and deployed independently.
 
 ### `ai_service/`
 
-The Space exposes image classification, voice transcription, and text
-classification through `app.py`. Model binaries remain in
-`AI-Related-Files/` for the current deployment.
+The Space exposes a `/health` liveness route alongside image classification,
+voice transcription, and text classification through `app.py` and
+`classifier.py`. Model binaries remain in `AI-Related-Files/` for the current
+deployment.
 
 ### `mobile/`
 

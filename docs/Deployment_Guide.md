@@ -16,15 +16,15 @@ classifier Space are managed dependencies.
 - Confirm production environment variables and provider URLs.
 - Confirm storage bucket permissions and upload limits.
 - Confirm the private classifier Space is reachable with `HF_TOKEN` and
-  exposes `/classify`, `/transcribe`, and `/classify_text`.
+  exposes `/health`, `/classify`, `/transcribe`, and `/classify_text`.
 - Confirm health endpoint and log collection.
 
 ## Release order
 
 1. Apply backward-compatible database changes.
 2. Deploy the backend and verify `/health`.
-3. Confirm the configured hosted classifier Space and its three Gradio
-   endpoints.
+3. Confirm the configured hosted classifier Space `/health` route and its
+   three Gradio endpoints.
 4. Deploy the dashboard and mobile release when client changes are compatible.
 5. Enable scheduled processing after health and credentials checks.
 6. Run a small authenticated report workflow and verify audit/notification
@@ -64,6 +64,7 @@ for all AI modalities:
 
 | Endpoint | Input | Output |
 |---|---|---|
+| `GET` / `HEAD` `/health` | none (`Authorization: Bearer <HF_TOKEN>` when private) | lightweight liveness and loaded-model status |
 | `/classify` | image file | top-3 civic classes and confidences |
 | `/transcribe` | audio file and `language` (`auto`, `en`, `hi`, or `gu`) | transcript text |
 | `/classify_text` | text | top-3 civic classes and confidences |
@@ -77,9 +78,9 @@ To enable automatic Space deployments, add a GitHub Actions repository secret
 named `HF_SPACE_WRITE_TOKEN`. The token must have write access to
 `Maharsh8805/CivicConnect-Classifier`. The
 [`deploy-classifier-space.yml`](../.github/workflows/deploy-classifier-space.yml)
-workflow packages `ai_service/app.py`, its Space dependency files, and the
-production model, then pushes them to the Space whenever `ai_service/` changes
-on `main`.
+workflow packages `ai_service/app.py`, `ai_service/classifier.py`, its Space
+dependency files, and the production model, then pushes them to the Space
+whenever `ai_service/` changes on `main`.
 
 ## Rollback
 
