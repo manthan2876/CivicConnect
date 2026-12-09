@@ -1,4 +1,5 @@
 import { sequelize } from './database.js';
+import { applyRowLevelSecurity } from './rls.js';
 import { Role } from '../models/Role.js';
 import { Permission } from '../models/Permission.js';
 
@@ -113,6 +114,12 @@ export const connectPostgres = async (): Promise<void> => {
 
         await migrateEnumRoles();
         await runMigrations();
+        try {
+            await applyRowLevelSecurity(sequelize);
+            console.log('Row Level Security verified on all application tables');
+        } catch (rlsErr: any) {
+            console.warn('RLS enforcement warning (non-fatal):', rlsErr.message);
+        }
 
         try {
             await seedRolesAndPermissions();

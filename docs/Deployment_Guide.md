@@ -47,8 +47,11 @@ classifier Space are managed dependencies.
 
 2. Confirm the private `civic-connect-data` bucket exists after applying
    `supabase/migrations/20261028170000_storage.sql`.
-3. Start the backend once so it initializes the application tables, then run
-   `supabase/sql/process_issue_ai_results.sql` in the Supabase SQL Editor.
+3. Start the backend once so it initializes the application tables and enforces
+   Row Level Security via `backend/src/config/rls.ts`, then run
+   `supabase/sql/process_issue_ai_results.sql` in the Supabase SQL Editor (and
+   re-run `supabase db push --remote` or `npm run fix:security` so
+   `supabase/migrations/20261209000000_enable_rls.sql` applies to every table).
 4. Configure the backend with `SUPABASE_URL`,
    `SUPABASE_SERVICE_ROLE`, `SUPABASE_ANON_KEY`, and
    `SUPABASE_STORAGE_BUCKET=civic-connect-data`.
