@@ -25,6 +25,6 @@
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
-    "supabase": "^3.5.0"
+    "supabase": "^3.6.0"
   }
 }
